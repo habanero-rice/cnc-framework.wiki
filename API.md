@@ -1,5 +1,5 @@
-CnC-OCR (C language) API
-========================
+CnC Unified C API
+=================
 
 <tt><i>G</i></tt> stands for the graph name. <tt><i>S</i></tt> stands for a step collection name.
 <tt><i>t0</i></tt>, ..., <tt><i>tN</i></tt> stand for step tag component names. <tt><i>I</i></tt> stands for an item collection name. <tt><i>k0</i></tt>, ..., <tt><i>kN</i></tt> stand for item key component names.
@@ -16,7 +16,7 @@ A struct used for passing arguments from external (environment) code into the Cn
 ## Generated skeleton functions
 
 ### <tt>int cncMain(int argc, char *argv[])</tt>
-Entry point to the CnC-OCR application. The `argc` and `argv` parameters contain the command line parameters passed to the application, just as in a vanilla C `main` function.
+Entry point to the CnC application. The `argc` and `argv` parameters contain the command line parameters passed to the application, just as in a vanilla C `main` function.
 
 ### <tt>void <i>G</i>_<i>S</i>(cncTag_t <i>t0</i>, ..., cncTag_t <i>tN</i>, <i>TX x</i>, ..., <i>TZ z</i>, <i>G</i>Ctx *ctx)</tt>
 A CnC step function implementation.
@@ -68,28 +68,18 @@ or from step functions within the same CnC graph instance.
 
 ## CnC item operations
 
-### <tt><i>T</i> *cncItemCreate_<i>I</i>()</tt>
-Allocates memory for an instance of an item from collection <tt><i>I</i></tt>.
-The size of the item is automatically inferred from the type associated with the
-collection <tt><i>I</i></tt> in the CnC graph spec (i.e. <tt>sizeof(<i>T</i>)</tt>).
+### <tt>void *cncItemAlloc(size_t bytes)</tt>
+Allocates a given number of <tt>bytes</tt> of memory that can be shared across steps as an item
+(or possibly just part of an item) in an item collection.
 
-### <tt><i>T</i> *cncItemCreateVector_<i>I</i>(size_t count)</tt>
-Same as <tt><i>T</i> *cncItemCreate_<i>I</i>()</tt>,
-except that it allocates enough memory for an item consisting of a vector (i.e., a <tt><i>T</i>[]</tt>),
-with the given <tt>count</tt> of elements in the vector.
-
-### <tt><i>T</i> *cncItemCreateSized_<i>I</i>(size_t bytes)</tt>
-Allocates a given number of <tt>bytes</tt> of memory for an instance of an item from collection <tt><i>I</i></tt>.
-This variant is useful for items with flexibly-sized types.
-
-### <tt>void cncItemDestroy(void *item)</tt>
+### <tt>void cncItemFree(void *item)</tt>
 Frees the memory associated with the given <tt>item</tt> value.
 Note that this function does not use the graph context.
 Freeing the item value will not free any memory for entries in item collections that are associated with this value.
 
 ### <tt>void cncPut_<i>I</i>(<i>T</i> *item, cncTag_t <i>k0</i>, ..., cncTag_t <i>kN</i>, <i>G</i>Ctx *ctx)</tt>
 Associates the value given in <tt>item</tt>, with the given key, in the collection <tt><i>I</i></tt>.
-The <tt>item</tt> argument must be created by a call to one of the <tt>cncItemCreate<i>*</i>_<i>I</i>()</tt> family of functions.
+The <tt>item</tt> argument must be created by a call to one of the <tt>cncItemAlloc<i>*</i>_<i>I</i>()</tt> family of functions.
 Note that there's no corresponding "get" operation, since the gets are handled automatically in the generated code.
 
 
@@ -110,13 +100,13 @@ Sets a trigger to automatically terminate the application as soon as the finaliz
 (i.e., it doesn't wait for any straggling step function computations or even the initializer).
 It is usually better to use <tt>CNC_SHUTDOWN_ON_FINISH</tt> when possible.
 
-### <tt>void *cncMalloc(size_t bytes)</tt>
+### <tt>void *cncLocalAlloc(size_t bytes)</tt>
 Some implementations of the CnC runtime require the use of special-purpose memory allocators.
 This is a wrapper for the special-purpose runtime allocator.
 The pointer returned by this function should only be considered valid within of the current step (or pseudo-step).
 Using the pointer outside of that scope results in undefined behavior.
 
-### <tt>void cncFree(void *ptr)</tt>
-Frees memory allocated by <tt>cncMalloc</tt>.
-Should be called from within the same step (or pseudo-step) as the matching <tt>cncMalloc</tt> call,
+### <tt>void cncLocalFree(void *ptr)</tt>
+Frees memory allocated by <tt>cncTempAlloc</tt>.
+Should be called from within the same step (or pseudo-step) as the matching <tt>cncTempAlloc</tt> call,
 otherwise the behavior is undefined.
