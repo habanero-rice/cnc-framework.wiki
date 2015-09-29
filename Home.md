@@ -1,32 +1,37 @@
-CnC-OCR
-=======
+# The Habanero CnC Framework
 
-***Note: The current source code for CnC-OCR is no longer hosted in this GitHub repository.
-Please see the [installation and setup](Setup) section for instructions on how to clone from the X-Stack public Git server.***
+## What is the Habanero CnC framework?
 
-## What is CnC-OCR?
+The Habanero CnC framework provides a common graph-based
+programming model on top of several task-based parallel runtimes.
+The programmer formulates the dependencies in a program as a graph,
+and from the graph the CnC framework generates a skeleton project
+for the application, as well as scaffolding code to interface the CnC
+API with the underlying parallel runtime.
 
-CnC-OCR is a high-level, graph-oriented programming paradigm that is built on top of the
-<a href="https://xstackwiki.modelado.org/Open_Community_Runtime">Open Community Runtime (OCR)</a>.
-The full CnC-OCR toolchain is distributed as part of the open source OCR project.
+The Habanero CnC framework is the primary implementation of CnC on the
+<a href="https://xstackwiki.modelado.org/Open_Community_Runtime">Open Community Runtime</a>
+(CnC-OCR), as well as the Habanero C runtime (CnC-HC).
 
 Please see the [workflow and toolchain overview](Workflow) learn more about the CnC programming model,
-and see how to develop OCR applications using the CnC-OCR toolchain.
+and see how to develop applications for OCR
+and other parallel runtimes using the CnC framework.
 
-## CnC-OCR Documentation
+## Habanero CnC framework documentation
 
-### Getting Started
+### Getting started
 
 * [Installation and setup](Setup)
 * [Workflow and toolchain overview](Workflow)
 * [Visualizing computation graphs](Visualizing)
 * [Using inverse step functions](Inverse)
+* [Tuning CnC programs](Tuning)
 
 ### Tutorials
 
 * [Tutorial - Creating a 1D Stencil app in CnC-OCR (pdf)](https://wiki.rice.edu/confluence/download/attachments/17735877/CnC-OCR%20Tutorial.pdf)
 
-### Language / Runtime Details
+### Language and runtime details
 
 * [Graph specification language](Graph Spec DSL)
 * [CnC C API](API)
