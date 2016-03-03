@@ -36,4 +36,4 @@ More interesting example applications can be found in the `$UCNC_ROOT/examples` 
 
 ## Setup with Intel CnC
 
-See the instructions in [`README.md`](../../blob/master/README.md) for more details about using the CnC Framework with Intel CnC (iCnC).
+See the instructions in [`README.md`](../blob/master/README.md) for more details about using the CnC Framework with Intel CnC (iCnC).
