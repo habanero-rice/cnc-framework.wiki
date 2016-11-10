@@ -107,6 +107,6 @@ The pointer returned by this function should only be considered valid within of 
 Using the pointer outside of that scope results in undefined behavior.
 
 ### <tt>void cncLocalFree(void *ptr)</tt>
-Frees memory allocated by <tt>cncTempAlloc</tt>.
-Should be called from within the same step (or pseudo-step) as the matching <tt>cncTempAlloc</tt> call,
+Frees memory allocated by <tt>cncLocalAlloc</tt>.
+Should be called from within the same step (or pseudo-step) as the matching <tt>cncLocalAlloc</tt> call,
 otherwise the behavior is undefined.
