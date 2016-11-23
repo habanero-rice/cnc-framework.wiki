@@ -45,7 +45,7 @@ Some examples of item collection declarations:
 
 ### Function Declarations
 
-Functions include all step functions as well as the pseudo-steps `$initialize` and `$finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Thus, a function declaration is actually a full specification of the I/O relationship for that function relative to the step and item collections declared in the graph. There should be a relationship declared for each item read, each item put, and each step prescribed by an instance of the function.
+Functions include all step functions, as well as the `$initialize` and `$finalize` pseudo-steps. Functions are declared with all of their input and output relationships relative to the other collections. Thus, a function declaration is actually a full specification of the I/O relationship for that function relative to the step and item collections declared in the graph. There should be a relationship declared for each item read, each item put, and each step prescribed by an instance of the function.
 
 Function declarations have the following components:
 
